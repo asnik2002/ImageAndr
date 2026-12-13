@@ -1,0 +1,43 @@
+name: Verified OCR source import
+on:
+  push:
+    branches: ['candidate/0.1.0']
+    paths: ['.github/workflows/import-ocr.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.ref == 'refs/heads/candidate/0.1.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Fetch exact upstream model bytes and verify original manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/candidate/0.1.0
+          dest=app/src/main/assets/tessdata
+          temp=$(mktemp -d)
+          trap 'rm -rf "$temp"' EXIT
+          for lang in eng rus; do
+            curl --fail --location --silent --show-error --retry 2 --proto '=https' "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0/$lang.traineddata" -o "$temp/$lang.traineddata"
+          done
+          printf '%s  %s\n' '7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2' "$temp/eng.traineddata" 'e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225' "$temp/rus.traineddata" | sha256sum -c -
+          test "$(git hash-object "$temp/eng.traineddata")" = bbef4675053b5b468cdb477053e28b1c698ba08e
+          test "$(git hash-object "$temp/rus.traineddata")" = b146cb2263acbc6383f8e92ea0ce759537687bb8
+          for lang in eng rus; do
+            if test -e "$dest/$lang.traineddata"; then
+              cmp "$temp/$lang.traineddata" "$dest/$lang.traineddata"
+            else
+              cp "$temp/$lang.traineddata" "$dest/$lang.traineddata"
+            fi
+          done
+          python3 tools/verify.py
+          git add -- "$dest/eng.traineddata" "$dest/rus.traineddata"
+          git update-index --chmod=+x tools/host_test.sh
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import byte-identical OCR models with original SHA-256 verification'
+          git push origin HEAD:refs/heads/candidate/0.1.0
