@@ -17,7 +17,7 @@ cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  app/src/main/a
 7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2  app/src/main/assets/tessdata/eng.traineddata
 e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225  app/src/main/assets/tessdata/rus.traineddata
 7720040f464179af1bdaf905d38e53df440a0a4bb038d79275f9b17d97361d2b  app/src/main/java/com/asnik/photoexplorer/ai/LocalAnalysis.kt
-ab51fcd0ec07a1bd5026fb9aa691fb86f70f49acff13c6f850557567688c8bdc  app/src/main/java/com/asnik/photoexplorer/data/IndexDb.kt
+1147869f68cb12659f57cece945de57acf0f267c4792ad90fe2d91a9f0ff9f50  app/src/main/java/com/asnik/photoexplorer/data/IndexDb.kt
 ecf2d407ff7271a06213425c3b071d2ca12a96f99872efa3566534eb80e9350a  app/src/main/java/com/asnik/photoexplorer/data/IndexWorker.kt
 5f134932beb6d296638fe5dfd6005c54ab530656e53227e019c9cb206749ad2d  app/src/main/java/com/asnik/photoexplorer/ui/MainActivity.kt
 655db508b96ca8b26ba7b1664940115f37ef06a6f29b20c4f24ffe3de817513a  app/src/main/res/values/styles.xml
