@@ -1,0 +1,18 @@
+ID,Requirement,Status,Evidence / remaining
+01,Native app and RU/EN/themes,PARTIAL,Compose source and 3 themes; localization incomplete; Android not built
+02,Combined intelligent search,PARTIAL,FTS parser fuzzy limited; no semantic or voice or object queries
+03,Local OCR,PARTIAL,rus/eng assets and native adapter; host separate RU/EN fixtures pass; mixed-script fixture fail; Android OCR pending
+04,Document classification and fields,PARTIAL,22 heuristic categories and seven fields; no calibrated confidence
+05,Visual semantic content,PARTIAL,dHash and dominant color only; no object models
+06,Virtual catalog,PARTIAL,Category filters tags favorites saved queries
+07,Duplicates,PARTIAL,SHA256 and dHash; no crop quality groups or removal workflow
+08,Grounded AI assistant,NOT_STARTED,No LLM or assistant UI
+09,Engineering mode,PARTIAL,Technical category filter and text/standard/serial extraction
+10,Professional UI,PARTIAL,10 working navigation sections; map assistant trash not implemented
+11,Indexing,PARTIAL,WorkManager thermal charging and incremental media; no durable per-volume cursor or EXIF
+12,Modular architecture,PARTIAL,core data ai ui; no comparative device benchmarking
+13,Privacy and security,PARTIAL,No cloud read-only original private DB; encrypted index and biometric absent
+14,Export import,PARTIAL,CSV JSON TXT page export only
+15,Analytics,PARTIAL,Counts by category; no comprehensive metrics
+16,Large collection tests,PARTIAL,Host SQLite synthetic 100000 rows; physical device pending
+17,GitHub and release,BLOCKED,Repo inaccessible and create unsupported; CI source present but not executed
