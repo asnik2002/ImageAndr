@@ -1,0 +1,12 @@
+{
+  "host_core": "PASS",
+  "host_sqlite": "PASS",
+  "host_ocr": "FAIL_MIXED_SCRIPT",
+  "android_compile": "NOT_RUN",
+  "android_instrumentation": "NOT_RUN",
+  "real_device_acceptance": "NOT_RUN",
+  "encrypted_index_and_biometrics": "BLOCKED",
+  "complete_requirement_acceptance": "BLOCKED",
+  "dependency_sbom_security_audit": "BLOCKED",
+  "owner_approval": "NOT_GRANTED"
+}
